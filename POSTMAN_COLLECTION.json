@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "Recipes API",
+    "description": "Complete CRUD API for Managing Recipes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the server is running"
+      }
+    },
+    {
+      "name": "Create Recipe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Pasta Carbonara\",\n  \"description\": \"Classic Italian pasta dish with eggs, cheese, and bacon\",\n  \"ingredients\": [\n    {\n      \"name\": \"Spaghetti\",\n      \"quantity\": \"400\",\n      \"unit\": \"g\"\n    },\n    {\n      \"name\": \"Eggs\",\n      \"quantity\": \"3\",\n      \"unit\": \"piece\"\n    },\n    {\n      \"name\": \"Bacon\",\n      \"quantity\": \"200\",\n      \"unit\": \"g\"\n    },\n    {\n      \"name\": \"Parmesan Cheese\",\n      \"quantity\": \"100\",\n      \"unit\": \"g\"\n    }\n  ],\n  \"instructions\": [\n    {\n      \"step\": 1,\n      \"description\": \"Cook spaghetti in salted boiling water until al dente\"\n    },\n    {\n      \"step\": 2,\n      \"description\": \"Fry bacon until crispy\"\n    },\n    {\n      \"step\": 3,\n      \"description\": \"Mix eggs with grated parmesan cheese\"\n    },\n    {\n      \"step\": 4,\n      \"description\": \"Combine pasta with bacon and egg mixture\"\n    }\n  ],\n  \"cookingTime\": 30,\n  \"servings\": 4,\n  \"difficulty\": \"easy\",\n  \"cuisine\": \"Italian\",\n  \"tags\": [\"pasta\", \"italian\", \"quick\"]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/recipes",
+          "host": ["{{base_url}}"],
+          "path": ["recipes"]
+        },
+        "description": "Create a new recipe"
+      }
+    },
+    {
+      "name": "Get All Recipes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/recipes?page=1&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["recipes"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "difficulty",
+              "value": "easy",
+              "disabled": true
+            },
+            {
+              "key": "cuisine",
+              "value": "Italian",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Retrieve all recipes with pagination and optional filtering"
+      }
+    },
+    {
+      "name": "Get Recipe by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/recipes/{{recipe_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["recipes", "{{recipe_id}}"]
+        },
+        "description": "Get a single recipe by ID"
+      }
+    },
+    {
+      "name": "Update Recipe",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Pasta Carbonara\",\n  \"servings\": 6,\n  \"cookingTime\": 35\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/recipes/{{recipe_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["recipes", "{{recipe_id}}"]
+        },
+        "description": "Update a recipe by ID"
+      }
+    },
+    {
+      "name": "Delete Recipe",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/recipes/{{recipe_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["recipes", "{{recipe_id}}"]
+        },
+        "description": "Delete a recipe by ID"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "recipe_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
